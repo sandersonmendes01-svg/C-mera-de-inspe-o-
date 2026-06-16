@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspeção de Equipamentos</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:20px;
+    background:#f4f4f4;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0 15px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    width:100%;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+img{
+    max-width:100%;
+    margin-top:10px;
+}
+
+#relatorio{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Inspeção de Equipamentos</h1>
+
+<label>TAG do Equipamento</label>
+<input type="text" id="tag">
+
+<label>Nome do Equipamento</label>
+<input type="text" id="nome">
+
+<label>Tipo de Equipamento</label>
+<select id="tipo">
+<option>Motor Elétrico</option>
+<option>Bomba Centrífuga</option>
+<option>Redutor</option>
+<option>Ventilador</option>
+<option>Compressor</option>
+<option>Outro</option>
+</select>
+
+<label>Observações</label>
+<textarea id="obs" rows="4"></textarea>
+
+<label>Foto do Equipamento</label>
+<input type="file" accept="image/*" capture="environment" id="foto">
+
+<img id="preview">
+
+<button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+<button onclick="window.print()">Salvar PDF</button>
+
+</div>
+
+<div class="container" id="relatorio">
+
+<h2>RELATÓRIO DE INSPEÇÃO</h2>
+
+<p><strong>TAG:</strong> <span id="rTag"></span></p>
+
+<p><strong>Equipamento:</strong> <span id="rNome"></span></p>
+
+<p><strong>Tipo:</strong> <span id="rTipo"></span></p>
+
+<p><strong>Data:</strong> <span id="rData"></span></p>
+
+<p><strong>Hora:</strong> <span id="rHora"></span></p>
+
+<p><strong>Observações:</strong></p>
+
+<p id="rObs"></p>
+
+<img id="rFoto">
+
+</div>
+
+<script>
+
+let imagemBase64="";
+
+document.getElementById("foto").addEventListener("change", function(e){
+
+const arquivo = e.target.files[0];
+
+if(arquivo){
+
+const leitor = new FileReader();
+
+leitor.onload = function(event){
+
+imagemBase64 = event.target.result;
+
+document.getElementById("preview").src = imagemBase64;
+
+}
+
+leitor.readAsDataURL(arquivo);
+
+}
+
+});
+
+function gerarRelatorio(){
+
+const agora = new Date();
+
+document.getElementById("rTag").innerText =
+document.getElementById("tag").value;
+
+document.getElementById("rNome").innerText =
+document.getElementById("nome").value;
+
+document.getElementById("rTipo").innerText =
+document.getElementById("tipo").value;
+
+document.getElementById("rObs").innerText =
+document.getElementById("obs").value;
+
+document.getElementById("rData").innerText =
+agora.toLocaleDateString('pt-BR');
+
+document.getElementById("rHora").innerText =
+agora.toLocaleTimeString('pt-BR');
+
+document.getElementById("rFoto").src =
+imagemBase64;
+
+document.getElementById("relatorio").style.display =
+"block";
+
+window.scrollTo(0,document.body.scrollHeight);
+
+}
+
+</script>
+
+</body>
+</html>
